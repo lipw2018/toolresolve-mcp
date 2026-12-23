@@ -1,0 +1,41 @@
+{
+  "name": "toolresolve-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for local developer utilities: RFC 7208 SPF/DMARC 10-lookup audit, LLM token & prompt-cache cost calculator, RFC 4648 Base64URL/JWT local inspector, RFC 9562 UUIDv7 generator, and Unix epoch converter.",
+  "type": "module",
+  "bin": {
+    "toolresolve-mcp": "./bin/toolresolve-mcp.mjs"
+  },
+  "main": "./bin/toolresolve-mcp.mjs",
+  "scripts": {
+    "start": "node ./bin/toolresolve-mcp.mjs",
+    "test": "node ./test/smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "developer-tools",
+    "spf",
+    "dmarc",
+    "llm-pricing",
+    "token-calculator",
+    "base64url",
+    "uuidv7",
+    "claude-desktop",
+    "cursor"
+  ],
+  "homepage": "https://toolresolve.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lipw2018/toolresolve-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lipw2018/toolresolve-mcp/issues"
+  },
+  "author": "ToolResolve",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
