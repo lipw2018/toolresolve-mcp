@@ -243,6 +243,7 @@ async function estimateLlmTokenCost(args = {}) {
   const q = String(args.model || 'gpt-4o').toLowerCase().trim();
   const matched =
     models.find((m) => String(m.id).toLowerCase() === q) ||
+    models.find((m) => Array.isArray(m.aliases) && m.aliases.some((a) => String(a).toLowerCase() === q)) ||
     models.find((m) => String(m.name).toLowerCase() === q) ||
     models.find((m) => String(m.id).toLowerCase().includes(q) || String(m.name).toLowerCase().includes(q)) ||
     FALLBACK_MODELS[0];
@@ -253,18 +254,23 @@ async function estimateLlmTokenCost(args = {}) {
   const cacheHitPct = Math.max(0, Math.min(100, Number(args.cache_hit_percent ?? 0)));
   const requestsPerDay = Math.max(0, Number(args.requests_per_day ?? 100));
 
-  const inRate = Number(args.custom_input_per_1m ?? matched.inputPer1M ?? 2.5);
-  const cacheRate = Number(args.custom_cached_per_1m ?? matched.cachedInputPer1M ?? inRate * 0.25);
-  const outRate = Number(args.custom_output_per_1m ?? matched.outputPer1M ?? 10.0);
+  const isPerRequestModel = matched.billingModel === 'per_request' && matched.perRequestUsd != null;
+  const inRate = isPerRequestModel ? 0 : Number(args.custom_input_per_1m ?? matched.inputPer1M ?? 2.5);
+  const cacheRate = isPerRequestModel ? 0 : Number(args.custom_cached_per_1m ?? matched.cachedInputPer1M ?? inRate * 0.25);
+  const outRate = isPerRequestModel ? 0 : Number(args.custom_output_per_1m ?? matched.outputPer1M ?? 10.0);
 
   const cachedTok = inputTokens * (cacheHitPct / 100);
   const uncachedTok = inputTokens - cachedTok;
-  const perRequestUsd = (uncachedTok / 1e6) * inRate + (cachedTok / 1e6) * cacheRate + (outputTokens / 1e6) * outRate;
-  const perRequestNoCacheUsd = (inputTokens / 1e6) * inRate + (outputTokens / 1e6) * outRate;
+  const perRequestUsd = isPerRequestModel
+    ? Number(matched.perRequestUsd)
+    : (uncachedTok / 1e6) * inRate + (cachedTok / 1e6) * cacheRate + (outputTokens / 1e6) * outRate;
+  const perRequestNoCacheUsd = isPerRequestModel
+    ? Number(matched.perRequestUsd)
+    : (inputTokens / 1e6) * inRate + (outputTokens / 1e6) * outRate;
   const monthlyUsd = perRequestUsd * requestsPerDay * 30;
   const monthlyNoCacheUsd = perRequestNoCacheUsd * requestsPerDay * 30;
 
-  const deepLink = `https://toolresolve.com/llm-token-cost-calculator/?model=${encodeURIComponent(matched.id)}&input_tokens=${Math.round(inputTokens)}&output_tokens=${Math.round(outputTokens)}&cached_pct=${Math.round(cacheHitPct)}&requests=${Math.round(requestsPerDay)}`;
+  const deepLink = `https://toolresolve.com/llm-token-cost-calculator/?model=${encodeURIComponent(matched.id)}&input_tokens=${Math.round(inputTokens)}&output_tokens=${Math.round(outputTokens)}&cached_tokens=${Math.round(cachedTok)}&requests=${Math.round(requestsPerDay)}`;
 
   return {
     matchedModel: {
