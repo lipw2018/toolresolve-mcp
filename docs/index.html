@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>toolresolve-mcp — Zero-Dependency Developer Utilities MCP Server</title>
+  <meta name="description" content="Open-source zero-dependency Model Context Protocol (MCP) server for SPF/DMARC 10-lookup DNS audits, LLM token & prompt-cache FinOps cost estimation, RFC 4648 Base64URL/JWT local decoding, and RFC 9562 UUIDv7 generation.">
+  <link rel="canonical" href="https://lipw2018.github.io/toolresolve-mcp/">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --border: #253256;
+      --text: #e7ecf7;
+      --muted: #9fb0d3;
+      --accent: #5eead4;
+      --link: #7dd3fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 20px 72px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(94, 234, 212, 0.12);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 2.2rem; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.35rem; margin-top: 36px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    pre {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      color: #dbeafe;
+      font-size: 0.9rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+    .btn.primary { background: var(--accent); color: #06201c; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Model Context Protocol (MCP) · Zero Dependencies · Node.js 18+</span>
+    <h1>toolresolve-mcp</h1>
+    <p>
+      An open-source, zero-dependency <strong>stdio MCP server</strong> giving Claude Desktop, Cursor, Windsurf, and AI coding agents deterministic local developer tools — backed by <a href="https://toolresolve.com/">ToolResolve's browser-local utilities</a> and public OpenAPI JSON endpoints.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/lipw2018/toolresolve-mcp">View on GitHub</a>
+      <a class="btn" href="https://toolresolve.com/">Open ToolResolve Web Suite</a>
+      <a class="btn" href="https://toolresolve.com/.well-known/openapi.json">OpenAPI 3.1 Spec</a>
+      <a class="btn" href="https://toolresolve.com/api/ai-models-pricing.json">AI Model Pricing JSON</a>
+    </div>
+
+    <h2>5 Deterministic Tools Included</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>audit_spf_dmarc</h3>
+        <p>Recursively audits RFC 7208 SPF 10-DNS-lookup ceilings, circular includes, and <code>_dmarc</code> policies. Visual companion: <a href="https://toolresolve.com/spf-dmarc-checker/">SPF &amp; DMARC Checker</a>.</p>
+      </div>
+      <div class="card">
+        <h3>estimate_llm_token_cost</h3>
+        <p>Calculates BPE token estimates, cached-input savings, and 30-day FinOps API budgets. Companion: <a href="https://toolresolve.com/llm-token-cost-calculator/">LLM Token Cost Calculator</a> &amp; <a href="https://toolresolve.com/ai-model-pricing-comparison/">AI Model Pricing Comparison</a>.</p>
+      </div>
+      <div class="card">
+        <h3>base64url_codec</h3>
+        <p>Encodes/decodes RFC 4648 §5 Base64URL (<code>-</code> and <code>_</code>) and inspects JWT <code>exp</code> claims locally. Companion: <a href="https://toolresolve.com/base64url-decode/">Base64 URL-Safe Encoder &amp; Decoder</a>.</p>
+      </div>
+      <div class="card">
+        <h3>generate_uuid_v7</h3>
+        <p>Generates monotonic RFC 9562 UUIDv7 keys with 48-bit millisecond prefixes or decodes existing UUIDv7 timestamps. Companion: <a href="https://toolresolve.com/uuid-v7-generator/">UUIDv7 Generator</a>.</p>
+      </div>
+      <div class="card">
+        <h3>convert_unix_timestamp</h3>
+        <p>Converts Unix seconds, ms, µs, ns, or ISO-8601 timestamps into UTC and any IANA timezone. Companion: <a href="https://toolresolve.com/timestamp/">Unix Timestamp Converter</a>.</p>
+      </div>
+    </div>
+
+    <h2>Quick Configuration</h2>
+    <pre><code>{
+  "mcpServers": {
+    "toolresolve": {
+      "command": "npx",
+      "args": ["-y", "github:lipw2018/toolresolve-mcp"]
+    }
+  }
+}</code></pre>
+
+    <h2>Related Open-Source Utilities</h2>
+    <ul>
+      <li><a href="https://lipw2018.github.io/spf-dmarc-lookup-cli/">spf-dmarc-lookup-cli</a> — Standalone CLI for CI/CD SPF 10-lookup checks</li>
+      <li><a href="https://lipw2018.github.io/ecommerce-image-spec-checker/">ecommerce-image-spec-checker</a> — Bulk marketplace image dimension auditor (<a href="https://listingbatch.com/">ListingBatch</a>)</li>
+      <li><a href="https://lipw2018.github.io/awesome-room-link-web-games/">awesome-room-link-web-games</a> — Verified room-link multiplayer browser games (<a href="https://playdica.com/open-web">Playdica Open-Web</a> &amp; <a href="https://playdica.com/daily">Playdica Daily Games</a>)</li>
+    </ul>
+  </main>
+</body>
+</html>
