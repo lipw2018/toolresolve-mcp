@@ -1,5 +1,6 @@
 {
   "name": "toolresolve-mcp",
+  "mcpName": "io.github.lipw2018/toolresolve-mcp",
   "version": "1.0.0",
   "description": "Zero-dependency Model Context Protocol (MCP) server for local developer utilities: RFC 7208 SPF/DMARC 10-lookup audit, LLM token & prompt-cache cost calculator, RFC 4648 Base64URL/JWT local inspector, RFC 9562 UUIDv7 generator, and Unix epoch converter.",
   "type": "module",
